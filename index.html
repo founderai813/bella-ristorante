@@ -1588,7 +1588,15 @@ PERSONALITY RULES:
     sendBtn.disabled = true;
     showTyping();
 
-    var GEMINI_KEY = 'AIzaSyC9T5cACT9FZnKoVmPHGYGvA5CX7Mhv4Mw';
+    // 金鑰已移除：不可把 API 金鑰寫在公開網頁裡。之後改由後端代為呼叫。
+    var GEMINI_KEY = '';
+    if (!GEMINI_KEY) {
+      hideTyping();
+      addBotMessage("Mi dispiace! Our chat assistant is temporarily unavailable. Please call or visit us — grazie! 🙏");
+      isLoading = false;
+      sendBtn.disabled = false;
+      return;
+    }
 
     // Build messages — always include at least the current user message
     var allMessages = history.slice(-10);
